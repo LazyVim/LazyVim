@@ -19,7 +19,6 @@ return {
   -- LSP for Cargo.toml
   {
     "Saecki/crates.nvim",
-    event = { "BufRead Cargo.toml" },
     opts = {
       completion = {
         crates = {
