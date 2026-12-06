@@ -1,3 +1,13 @@
+if lazyvim_docs then
+  -- LSP Server to use for Java.
+  -- Set to "intellij" to use JetBrains' IntelliJ language server
+  -- through JetBrains/intellij-lsp.nvim instead of jdtls.
+  -- The server needs an IntelliJ IDEA Ultimate license after a 30-day trial.
+  vim.g.lazyvim_java_lsp = "jdtls"
+end
+
+local lsp = vim.g.lazyvim_java_lsp or "jdtls"
+
 -- This is the same as in lspconfig.configs.jdtls, but avoids
 -- needing to require that when this module loads.
 local java_filetypes = { "java" }
@@ -41,6 +51,9 @@ return {
     "mfussenegger/nvim-dap",
     optional = true,
     opts = function()
+      if lsp ~= "jdtls" then
+        return
+      end
       -- Simple configuration to attach to remote java debug process
       -- Taken directly from https://github.com/mfussenegger/nvim-dap/wiki/Java
       local dap = require("dap")
@@ -57,7 +70,7 @@ return {
     dependencies = {
       {
         "mason-org/mason.nvim",
-        opts = { ensure_installed = { "java-debug-adapter", "java-test" } },
+        opts = { ensure_installed = lsp == "jdtls" and { "java-debug-adapter", "java-test" } or {} },
       },
     },
   },
@@ -69,7 +82,7 @@ return {
     opts = {
       -- make sure mason installs the server
       servers = {
-        jdtls = {},
+        jdtls = { enabled = lsp == "jdtls" },
       },
       setup = {
         jdtls = function()
@@ -82,6 +95,7 @@ return {
   -- Set up nvim-jdtls to attach to java files.
   {
     "mfussenegger/nvim-jdtls",
+    enabled = lsp == "jdtls",
     dependencies = { "folke/which-key.nvim" },
     ft = java_filetypes,
     opts = function()
@@ -283,5 +297,35 @@ return {
       -- Avoid race condition by calling attach the first time, since the autocmd won't fire.
       attach_jdtls()
     end,
+  },
+
+  -- Use JetBrains' IntelliJ language server instead of jdtls.
+  -- The plugin downloads the server, asks for the EULA, region and usage statistics on first start,
+  -- and handles licensing (`:IntellijLspLicense`). Check the setup with `:checkhealth intellij-lsp`.
+  {
+    "JetBrains/intellij-lsp.nvim",
+    enabled = lsp == "intellij",
+    ft = java_filetypes,
+    keys = {
+      { "<leader>tr", "<cmd>IntellijLspTest<cr>", desc = "Run Nearest Test", ft = java_filetypes },
+      { "<leader>tl", "<cmd>IntellijLspTestLast<cr>", desc = "Run Last Test", ft = java_filetypes },
+      { "<leader>td", "<cmd>IntellijLspTestDebug<cr>", desc = "Debug Nearest Test", ft = java_filetypes },
+    },
+    opts = {
+      filetypes = java_filetypes,
+      -- the plugin's own run, debug and hierarchy maps would clash with LazyVim's <leader> maps
+      keymaps = { prefix = "<localleader>" },
+      -- leave completion to blink.cmp / nvim-cmp
+      autotrigger = false,
+      completeopt = false,
+      enter_accepts_completion = false,
+      -- keep the user's colorscheme and vim.ui.select
+      colorscheme = false,
+      single_key_select = false,
+      -- LazyVim already handles these (lsp inlay_hints, Snacks.words, noice)
+      inlay_hints = false,
+      document_highlight = false,
+      signature_help = false,
+    },
   },
 }
