@@ -306,11 +306,17 @@ return {
     "JetBrains/intellij-lsp.nvim",
     enabled = lsp == "intellij",
     ft = java_filetypes,
-    keys = {
-      { "<leader>tr", "<cmd>IntellijLspTest<cr>", desc = "Run Nearest Test", ft = java_filetypes },
-      { "<leader>tl", "<cmd>IntellijLspTestLast<cr>", desc = "Run Last Test", ft = java_filetypes },
-      { "<leader>td", "<cmd>IntellijLspTestDebug<cr>", desc = "Debug Nearest Test", ft = java_filetypes },
-    },
+    keys = function()
+      -- the plugin runs tests through nvim-dap, even without debugging
+      if not LazyVim.has("nvim-dap") then
+        return {}
+      end
+      return {
+        { "<leader>tr", "<cmd>IntellijLspTest<cr>", desc = "Run Nearest Test", ft = java_filetypes },
+        { "<leader>tl", "<cmd>IntellijLspTestLast<cr>", desc = "Run Last Test", ft = java_filetypes },
+        { "<leader>td", "<cmd>IntellijLspTestDebug<cr>", desc = "Debug Nearest Test", ft = java_filetypes },
+      }
+    end,
     opts = {
       filetypes = java_filetypes,
       -- the plugin's own run, debug and hierarchy maps would clash with LazyVim's <leader> maps
@@ -322,8 +328,9 @@ return {
       -- keep the user's colorscheme and vim.ui.select
       colorscheme = false,
       single_key_select = false,
-      -- LazyVim already handles these (lsp inlay_hints, Snacks.words, noice)
+      -- LazyVim already handles these (lsp inlay_hints and folds, Snacks.words, noice)
       inlay_hints = false,
+      folding = false,
       document_highlight = false,
       signature_help = false,
     },
