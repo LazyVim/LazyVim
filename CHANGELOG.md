@@ -1,5 +1,12 @@
 # Changelog
 
+## [16.0.3](https://github.com/LazyVim/LazyVim/compare/v16.0.2...v16.0.3) (2026-12-08)
+
+
+### Bug Fixes
+
+* **lsp:** use the new Neovim URI API when available ([9f29819](https://github.com/LazyVim/LazyVim/commit/9f29819addeaf5f9a13f2b474681b6caef07e783))
+
 ## [16.0.2](https://github.com/LazyVim/LazyVim/compare/v16.0.1...v16.0.2) (2026-11-07)
 
 
