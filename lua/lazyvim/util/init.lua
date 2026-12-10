@@ -19,6 +19,10 @@ local LazyUtil = require("lazy.core.util")
 ---@field deprecated lazyvim.util.deprecated
 local M = {}
 M.deprecated = require("lazyvim.util.deprecated")
+M.uri = vim.uri or {
+  from_buf = vim.uri_from_bufnr,
+  to_fname = vim.uri_to_fname,
+}
 
 setmetatable(M, {
   __index = function(t, k)
