@@ -132,6 +132,7 @@ return {
   -- hunks in a commit.
   {
     "lewis6991/gitsigns.nvim",
+    cmd = "Gitsigns",
     event = "LazyFile",
     opts = {
       signs = {
