@@ -54,7 +54,7 @@ map({ "i", "n", "s" }, "<esc>", function()
   if vim.fn.mode() == "n" then
     if esc_timer:is_active() then
       esc_timer:stop()
-      return vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+      vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
     else
       esc_timer:start(200, 0, function() end)
     end
