@@ -49,15 +49,9 @@ end, { desc = "Delete Invisible Buffers" })
 map("n", "<leader>bD", "<cmd>:bd<cr>", { desc = "Delete Buffer and Window" })
 
 -- Clear search and stop snippet on escape
-local esc_timer = assert(vim.uv.new_timer())
 map({ "i", "n", "s" }, "<esc>", function()
   if vim.fn.mode() == "n" then
-    if esc_timer:is_active() then
-      esc_timer:stop()
-      vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
-    else
-      esc_timer:start(200, 0, function() end)
-    end
+    vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
   end
   vim.cmd("noh")
   LazyVim.cmp.actions.snippet_stop()
