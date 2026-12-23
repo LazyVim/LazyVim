@@ -1,5 +1,19 @@
 # What's new?
 
+## 16.x
+
+### Lua language server
+
+[LuaLS](https://luals.github.io/) (`lua_ls`) is still the default. To switch to
+[EmmyLua Analyzer](https://github.com/EmmyLuaLs/emmylua-analyzer-rust), add this to
+`lua/config/options.lua` and restart Neovim:
+
+```lua
+vim.g.lazyvim_lua_lsp = "emmylua_ls"
+```
+
+Remove the line to switch back to LuaLS.
+
 ## 15.x
 
 **Neovim** `>= 0.11.2` includes a lot of changes to the underlying LSP implementation.
