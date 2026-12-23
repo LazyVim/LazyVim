@@ -1,5 +1,19 @@
 # Changelog
 
+## [16.1.0](https://github.com/LazyVim/LazyVim/compare/v16.0.3...v16.1.0) (2026-12-23)
+
+
+### Features
+
+* **keys:** added double escape to clear multi cursors ([bc9360c](https://github.com/LazyVim/LazyVim/commit/bc9360cc13bfeb25905d42a3bbff02004e9ecbb7))
+* **lua:** opt into EmmyLua with `vim.g.lazyvim_lua_lsp = "emmylua_ls"` ([f8db566](https://github.com/LazyVim/LazyVim/commit/f8db5665d745bb6a7dd325601f4d9aacd0cdb4ce))
+
+
+### Bug Fixes
+
+* **keymaps:** clear multi cursors in normal mode on escape (no longer double escape) ([e220857](https://github.com/LazyVim/LazyVim/commit/e2208579f588bc8070114e7d283e91217a6b8524))
+* **keymaps:** return &lt;esc&gt; on double escape ([b906ef2](https://github.com/LazyVim/LazyVim/commit/b906ef2f02dcafd98515dbf19b57ed88d7fd777a))
+
 ## [16.0.3](https://github.com/LazyVim/LazyVim/compare/v16.0.2...v16.0.3) (2026-12-08)
 
 
