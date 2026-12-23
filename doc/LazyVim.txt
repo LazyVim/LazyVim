@@ -1,5 +1,5 @@
 *LazyVim.txt*                                                     LazyVim docs
-                                   For Neovim    Last change: 2026 December 17
+                                   For Neovim    Last change: 2026 December 23
 
 ==============================================================================
 Table of Contents                                  *LazyVim-table-of-contents*
