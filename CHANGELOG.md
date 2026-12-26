@@ -1,5 +1,12 @@
 # Changelog
 
+## [16.1.1](https://github.com/LazyVim/LazyVim/compare/v16.1.0...v16.1.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* **markdown:** prefer oxfmt when oxc is enabled ([dddabc3](https://github.com/LazyVim/LazyVim/commit/dddabc37b804f229d7812fc58405c496ea506ae0))
+
 ## [16.1.0](https://github.com/LazyVim/LazyVim/compare/v16.0.3...v16.1.0) (2026-12-23)
 
 
