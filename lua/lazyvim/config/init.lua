@@ -173,6 +173,11 @@ local lazy_clipboard
 
 ---@param opts? LazyVimOptions
 function M.setup(opts)
+  if vim.g.lazyvim_lua_lsp == "emmylua_ls" then
+    defaults.kind_filter.lua = vim.tbl_filter(function(kind)
+      return kind ~= "Module"
+    end, defaults.kind_filter.lua)
+  end
   options = vim.tbl_deep_extend("force", defaults, opts or {}) or {}
 
   -- autocmds can be loaded lazily when not opening a file
