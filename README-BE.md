@@ -93,7 +93,7 @@ docker run -w /root -it --rm alpine:edge sh -uelic '
   git clone https://github.com/LazyVim/starter ~/.config/nvim
   ```
 
-- Выдаліце каталог `.git`, каб пазней дадаць шаблон у свой уласны рэпазітарый
+- Выдаліце каталог `.git`, каб пазней дадаць шаблон у свой уласны рэпазіторый
 
   ```sh
   rm -rf ~/.config/nvim/.git
