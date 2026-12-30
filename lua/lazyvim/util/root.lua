@@ -36,7 +36,7 @@ function M.detectors.lsp(buf)
   for _, client in pairs(clients) do
     local workspace = client.config.workspace_folders
     for _, ws in pairs(workspace or {}) do
-      roots[#roots + 1] = vim.uri_to_fname(ws.uri)
+      roots[#roots + 1] = LazyVim.uri.to_fname(ws.uri)
     end
     if client.root_dir then
       roots[#roots + 1] = client.root_dir

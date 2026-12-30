@@ -76,7 +76,7 @@ return {
               function()
                 LazyVim.lsp.execute({
                   command = "typescript.findAllFileReferences",
-                  arguments = { vim.uri_from_bufnr(0) },
+                  arguments = { LazyVim.uri.from_buf(0) },
                   open = true,
                 })
               end,
@@ -120,7 +120,7 @@ return {
                 })
               end
 
-              local fname = vim.uri_to_fname(uri)
+              local fname = LazyVim.uri.to_fname(uri)
               client:request("workspace/executeCommand", {
                 command = "typescript.tsserverRequest",
                 arguments = {
